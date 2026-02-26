@@ -33,3 +33,4 @@ It analyzes HTTPS configuration, security headers, open ports, response time, an
 ```bash
 pip install flask requests
 python app.py
+then Open: http://127.0.0.1:5000
