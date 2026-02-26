@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SecureShield Scanner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>🛡️ SecureShield - Web Vulnerability Scanner</h1>
+
+    <form method="POST">
+        <input type="text" name="url" placeholder="Enter https://example.com" required>
+        <button type="submit">Scan Website</button>
+    </form>
+
+    {% if report %}
+    <div class="report">
+        <h2>Scan Report</h2>
+        {% for key, value in report.items() %}
+            <p><strong>{{ key }}:</strong> {{ value }}</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <hr>
+
+    <h2>Password Strength Checker</h2>
+    <input type="password" id="password" placeholder="Enter password">
+    <button onclick="checkStrength()">Check Strength</button>
+    <p id="strength"></p>
+
+</div>
+
+<script>
+function checkStrength() {
+    let password = document.getElementById("password").value;
+    let strength = 0;
+
+    if (password.length >= 8) strength++;
+    if (/[A-Z]/.test(password)) strength++;
+    if (/[0-9]/.test(password)) strength++;
+    if (/[!@#$%^&*]/.test(password)) strength++;
+
+    let result = document.getElementById("strength");
+
+    if (strength <= 1)
+        result.innerHTML = "Weak ❌";
+    else if (strength <= 3)
+        result.innerHTML = "Medium ⚠";
+    else
+        result.innerHTML = "Strong ✅";
+}
+</script>
+
+</body>
+</html>
